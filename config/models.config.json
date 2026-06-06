@@ -1,0 +1,33 @@
+{
+  "models": {
+    "default": {
+      "provider": "openai",
+      "modelName": "qwen-vl-plus",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKeyEnv": "MIDSCENE_MODEL_API_KEY",
+      "family": "qwen"
+    },
+    "qwen": {
+      "provider": "alibaba",
+      "modelName": "qwen-vl-plus",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKeyEnv": "MIDSCENE_MODEL_API_KEY",
+      "family": "qwen"
+    },
+    "doubao": {
+      "provider": "volcengine",
+      "modelName": "doubao-1-5-vision-pro-32k",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+      "apiKeyEnv": "MIDSCENE_MODEL_API_KEY_DOUBAO",
+      "family": "doubao"
+    },
+    "openai": {
+      "provider": "openai",
+      "modelName": "gpt-4o",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "family": "openai"
+    }
+  },
+  "activeModel": "default"
+}

@@ -1,0 +1,1449 @@
+[2026-06-04T20:59:50.259+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589',
+  MIDSCENE_MODEL_FAMILY: 'GLM-5.1'
+}
+[2026-06-04T20:59:50.284+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-04T20:59:54.779+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589',
+  MIDSCENE_MODEL_FAMILY: 'GLM-5.1'
+}
+[2026-06-04T20:59:54.794+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T09:32:44.769+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:44.788+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T09:32:44.789+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'GLM-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T09:32:44.789+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:44.789+08:00] no modelName found for intent insight
+[2026-06-05T09:32:44.789+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:44.789+08:00] no modelName found for intent planning
+[2026-06-05T09:32:52.944+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:52.959+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T09:32:52.959+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'GLM-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T09:32:52.959+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:52.959+08:00] no modelName found for intent insight
+[2026-06-05T09:32:52.959+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:32:52.959+08:00] no modelName found for intent planning
+[2026-06-05T09:33:00.286+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:33:00.302+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T09:33:00.302+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'GLM-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T09:33:00.303+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:33:00.303+08:00] no modelName found for intent insight
+[2026-06-05T09:33:00.303+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'GLM-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T09:33:00.303+08:00] no modelName found for intent planning
+[2026-06-05T11:02:22.408+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:02:22.426+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T11:02:22.427+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'glm-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T11:02:22.427+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:02:22.427+08:00] no modelName found for intent insight
+[2026-06-05T11:02:22.427+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:02:22.427+08:00] no modelName found for intent planning
+[2026-06-05T11:03:03.548+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:03.564+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T11:03:03.565+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'glm-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T11:03:03.565+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:03.565+08:00] no modelName found for intent insight
+[2026-06-05T11:03:03.565+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:03.565+08:00] no modelName found for intent planning
+[2026-06-05T11:03:41.361+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:41.378+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T11:03:41.378+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'http://172.16.3.6:8589/v1',
+  openaiApiKey: 'sk-*************************************************************fe8',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'glm-v',
+  uiTarsModelVersion: undefined,
+  modelName: 'glm-5.1',
+  modelDescription: 'glm-v mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T11:03:41.378+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:41.378+08:00] no modelName found for intent insight
+[2026-06-05T11:03:41.378+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'glm-5.1',
+  MIDSCENE_MODEL_API_KEY: 'sk-*************************************************************fe8',
+  MIDSCENE_MODEL_BASE_URL: 'http://172.16.3.6:8589/v1',
+  MIDSCENE_MODEL_FAMILY: 'glm-v'
+}
+[2026-06-05T11:03:41.378+08:00] no modelName found for intent planning
+[2026-06-05T15:11:01.694+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'Qwen'
+}
+[2026-06-05T15:11:01.727+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:11:05.313+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'Qwen'
+}
+[2026-06-05T15:11:05.332+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:11:08.592+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'Qwen'
+}
+[2026-06-05T15:11:08.592+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:13:14.763+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:13:14.779+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:13:14.780+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:13:14.780+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:13:14.780+08:00] no modelName found for intent insight
+[2026-06-05T15:13:14.780+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:13:14.780+08:00] no modelName found for intent planning
+[2026-06-05T15:14:17.748+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:17.765+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:14:17.765+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:14:17.765+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:17.765+08:00] no modelName found for intent insight
+[2026-06-05T15:14:17.766+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:17.766+08:00] no modelName found for intent planning
+[2026-06-05T15:14:24.194+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:24.195+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:14:24.195+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:14:24.195+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:24.196+08:00] no modelName found for intent insight
+[2026-06-05T15:14:24.196+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:14:24.196+08:00] no modelName found for intent planning
+[2026-06-05T15:17:29.095+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:17:29.110+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:17:29.111+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:17:29.111+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:17:29.111+08:00] no modelName found for intent insight
+[2026-06-05T15:17:29.111+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:17:29.111+08:00] no modelName found for intent planning
+[2026-06-05T15:18:05.433+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:05.453+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:18:05.453+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:18:05.453+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:05.453+08:00] no modelName found for intent insight
+[2026-06-05T15:18:05.453+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:05.454+08:00] no modelName found for intent planning
+[2026-06-05T15:18:18.215+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:18.215+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:18:18.215+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:18:18.215+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:18.215+08:00] no modelName found for intent insight
+[2026-06-05T15:18:18.215+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:18:18.215+08:00] no modelName found for intent planning
+[2026-06-05T15:19:32.470+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:19:32.489+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:19:32.490+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:19:32.490+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:19:32.490+08:00] no modelName found for intent insight
+[2026-06-05T15:19:32.491+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:19:32.491+08:00] no modelName found for intent planning
+[2026-06-05T15:20:43.350+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:43.351+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:20:43.351+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:20:43.351+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:43.351+08:00] no modelName found for intent insight
+[2026-06-05T15:20:43.351+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:43.351+08:00] no modelName found for intent planning
+[2026-06-05T15:20:48.349+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:48.349+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:20:48.349+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:20:48.349+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:48.349+08:00] no modelName found for intent insight
+[2026-06-05T15:20:48.349+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:20:48.349+08:00] no modelName found for intent planning
+[2026-06-05T15:28:07.009+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:07.030+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:28:07.031+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:28:07.031+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:07.031+08:00] no modelName found for intent insight
+[2026-06-05T15:28:07.031+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:07.031+08:00] no modelName found for intent planning
+[2026-06-05T15:28:45.856+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:45.857+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:28:45.858+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:28:45.858+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:45.858+08:00] no modelName found for intent insight
+[2026-06-05T15:28:45.859+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:45.859+08:00] no modelName found for intent planning
+[2026-06-05T15:28:51.247+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:51.247+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:28:51.247+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:28:51.247+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:51.248+08:00] no modelName found for intent insight
+[2026-06-05T15:28:51.248+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:28:51.248+08:00] no modelName found for intent planning
+[2026-06-05T15:31:21.001+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:21.018+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:31:21.019+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:31:21.019+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:21.019+08:00] no modelName found for intent insight
+[2026-06-05T15:31:21.019+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:21.019+08:00] no modelName found for intent planning
+[2026-06-05T15:31:55.082+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:55.105+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:31:55.105+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:31:55.105+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:55.105+08:00] no modelName found for intent insight
+[2026-06-05T15:31:55.105+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:31:55.105+08:00] no modelName found for intent planning
+[2026-06-05T15:32:01.314+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:32:01.314+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:32:01.314+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:32:01.314+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:32:01.314+08:00] no modelName found for intent insight
+[2026-06-05T15:32:01.314+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:32:01.314+08:00] no modelName found for intent planning
+[2026-06-05T15:35:17.524+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:17.557+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:35:17.558+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:35:17.558+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:17.558+08:00] no modelName found for intent insight
+[2026-06-05T15:35:17.559+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:17.559+08:00] no modelName found for intent planning
+[2026-06-05T15:35:30.864+08:00] will decideModelConfig base on agent.modelConfig() default {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:30.880+08:00] enter parseOpenaiSdkConfig with keys: {
+  modelName: 'MIDSCENE_MODEL_NAME',
+  socksProxy: 'MIDSCENE_MODEL_SOCKS_PROXY',
+  httpProxy: 'MIDSCENE_MODEL_HTTP_PROXY',
+  openaiBaseURL: 'MIDSCENE_MODEL_BASE_URL',
+  openaiApiKey: 'MIDSCENE_MODEL_API_KEY',
+  openaiExtraConfig: 'MIDSCENE_MODEL_INIT_CONFIG_JSON',
+  extraBody: 'MIDSCENE_MODEL_EXTRA_BODY_JSON',
+  modelFamily: 'MIDSCENE_MODEL_FAMILY',
+  timeout: 'MIDSCENE_MODEL_TIMEOUT',
+  temperature: 'MIDSCENE_MODEL_TEMPERATURE',
+  retryCount: 'MIDSCENE_MODEL_RETRY_COUNT',
+  retryInterval: 'MIDSCENE_MODEL_RETRY_INTERVAL',
+  reasoningEffort: 'MIDSCENE_MODEL_REASONING_EFFORT',
+  reasoningEnabled: 'MIDSCENE_MODEL_REASONING_ENABLED',
+  reasoningBudget: 'MIDSCENE_MODEL_REASONING_BUDGET'
+}
+[2026-06-05T15:35:30.880+08:00] decideModelConfig result by agent.modelConfig() with intent default {
+  socksProxy: undefined,
+  httpProxy: undefined,
+  openaiBaseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  openaiApiKey: 'sk-*****************************ac4',
+  openaiExtraConfig: undefined,
+  extraBody: undefined,
+  modelFamily: 'qwen3.6',
+  uiTarsModelVersion: undefined,
+  modelName: 'qwen3.6-plus',
+  modelDescription: 'qwen3.6 mode',
+  intent: 'default',
+  slot: 'default',
+  timeout: undefined,
+  temperature: 0,
+  retryCount: 1,
+  retryInterval: 2000,
+  reasoningEffort: undefined,
+  reasoningEnabled: undefined,
+  reasoningBudget: undefined
+}
+[2026-06-05T15:35:30.880+08:00] will decideModelConfig base on agent.modelConfig() insight {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:30.880+08:00] no modelName found for intent insight
+[2026-06-05T15:35:30.880+08:00] will decideModelConfig base on agent.modelConfig() planning {
+  MIDSCENE_MODEL_NAME: 'qwen3.6-plus',
+  MIDSCENE_MODEL_API_KEY: 'sk-*****************************ac4',
+  MIDSCENE_MODEL_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  MIDSCENE_MODEL_FAMILY: 'qwen3.6'
+}
+[2026-06-05T15:35:30.880+08:00] no modelName found for intent planning

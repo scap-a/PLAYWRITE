@@ -1,0 +1,40 @@
+{
+  "name": "playwright-mcp-hybrid",
+  "version": "1.0.0",
+  "description": "UI automation testing framework with TypeScript + Playwright + MCP",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start:mcp": "tsx src/index.ts",
+    "test": "npx playwright test",
+    "test:phase1": "npx playwright test tests/phase1.test.ts",
+    "test:phase2": "npx playwright test tests/phase2.test.ts",
+    "test:hybrid": "npx playwright test tests/hybrid.test.ts",
+    "test:jinglingyun": "npx playwright test tests/jinglingyun.test.ts",
+    "test:ui": "npx playwright test --ui"
+  },
+  "keywords": [
+    "playwright",
+    "mcp",
+    "automation",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@midscene/web": "^1.8.11",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "dotenv": "^16.4.7",
+    "playwright": "^1.60.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

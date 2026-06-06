@@ -1,0 +1,228 @@
+[2026-06-05T15:13:20.868+08:00] will prepend locate param for field action.type=Tap param={"prompt":"百度搜索框","bbox":[230,184,794,278]} locatePlan={"type":"Locate","param":{"prompt":"百度搜索框","bbox":[230,184,794,278]},"thought":""} hasBbox=true
+[2026-06-05T15:13:20.881+08:00] executing action Tap {
+  locate: {
+    rect: { left: 230, top: 184, width: 565, height: 95 },
+    center: [ 512, 231 ],
+    description: '百度搜索框'
+  }
+} taskContext.element.center: 512,231
+[2026-06-05T15:13:20.881+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:20.882+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:21.084+08:00] calling action Tap
+[2026-06-05T15:13:21.150+08:00] called action Tap result: undefined
+[2026-06-05T15:13:21.461+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:21.496+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:29.929+08:00] will prepend locate param for field action.type=Input param={"prompt":"百度搜索框输入区域","bbox":[230,184,794,278]} locatePlan={"type":"Locate","param":{"prompt":"百度搜索框输入区域","bbox":[230,184,794,278]},"thought":""} hasBbox=true
+[2026-06-05T15:13:29.933+08:00] executing action Input {
+  value: 'Playwright',
+  locate: {
+    rect: { left: 230, top: 184, width: 565, height: 95 },
+    center: [ 512, 231 ],
+    description: '百度搜索框输入区域'
+  }
+} taskContext.element.center: 512,231
+[2026-06-05T15:13:29.933+08:00] will call "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:13:29.933+08:00] called "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:13:30.141+08:00] calling action Input
+[2026-06-05T15:13:30.416+08:00] called action Input result: undefined
+[2026-06-05T15:13:30.726+08:00] will call "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:13:30.736+08:00] called "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:13:36.491+08:00] will prepend locate param for field action.type=Tap param={"prompt":"百度一下搜索按钮","bbox":[774,20,877,56]} locatePlan={"type":"Locate","param":{"prompt":"百度一下搜索按钮","bbox":[774,20,877,56]},"thought":""} hasBbox=true
+[2026-06-05T15:13:36.495+08:00] executing action Tap {
+  locate: {
+    rect: { left: 774, top: 20, width: 104, height: 37 },
+    center: [ 825, 38 ],
+    description: '百度一下搜索按钮'
+  }
+} taskContext.element.center: 825,38
+[2026-06-05T15:13:36.495+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:36.495+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:36.701+08:00] calling action Tap
+[2026-06-05T15:13:36.735+08:00] called action Tap result: undefined
+[2026-06-05T15:13:37.046+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:37.159+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:13:44.963+08:00] will prepend locate param for field action.type=DragAndDrop param={"prompt":"滑块验证的起始按钮","bbox":[499,428,544,472]} locatePlan={"type":"Locate","param":{"prompt":"滑块验证的起始按钮","bbox":[499,428,544,472]},"thought":""} hasBbox=true
+[2026-06-05T15:13:44.963+08:00] will prepend locate param for field action.type=DragAndDrop param={"prompt":"滑块验证的目标位置（右侧）","bbox":[742,428,787,472]} locatePlan={"type":"Locate","param":{"prompt":"滑块验证的目标位置（右侧）","bbox":[742,428,787,472]},"thought":""} hasBbox=true
+[2026-06-05T15:13:44.969+08:00] executing action DragAndDrop {
+  from: {
+    rect: { left: 499, top: 428, width: 46, height: 45 },
+    center: [ 521, 450 ],
+    description: '滑块验证的起始按钮'
+  },
+  to: {
+    rect: { left: 742, top: 428, width: 46, height: 45 },
+    center: [ 764, 450 ],
+    description: '滑块验证的目标位置（右侧）'
+  }
+} taskContext.element.center: 764,450
+[2026-06-05T15:13:44.969+08:00] will call "beforeInvokeAction" for interface with action name DragAndDrop
+[2026-06-05T15:13:44.969+08:00] called "beforeInvokeAction" for interface with action name DragAndDrop
+[2026-06-05T15:13:45.177+08:00] calling action DragAndDrop
+[2026-06-05T15:14:06.887+08:00] called action DragAndDrop result: undefined
+[2026-06-05T15:14:07.188+08:00] will call "afterInvokeAction" for interface with action name DragAndDrop
+[2026-06-05T15:14:12.200+08:00] called "afterInvokeAction" for interface with action name DragAndDrop
+[2026-06-05T15:17:35.640+08:00] will prepend locate param for field action.type=Tap param={"prompt":"百度搜索框","bbox":[230,184,896,281]} locatePlan={"type":"Locate","param":{"prompt":"百度搜索框","bbox":[230,184,896,281]},"thought":""} hasBbox=true
+[2026-06-05T15:17:35.648+08:00] executing action Tap {
+  locate: {
+    rect: { left: 230, top: 184, width: 667, height: 98 },
+    center: [ 563, 232 ],
+    description: '百度搜索框'
+  }
+} taskContext.element.center: 563,232
+[2026-06-05T15:17:35.648+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:35.648+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:35.861+08:00] calling action Tap
+[2026-06-05T15:17:36.077+08:00] called action Tap result: undefined
+[2026-06-05T15:17:36.386+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:36.579+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:41.666+08:00] will prepend locate param for field action.type=Input param={"prompt":"百度搜索框","bbox":[230,184,896,281]} locatePlan={"type":"Locate","param":{"prompt":"百度搜索框","bbox":[230,184,896,281]},"thought":""} hasBbox=true
+[2026-06-05T15:17:41.676+08:00] executing action Input {
+  value: 'Playwright',
+  locate: {
+    rect: { left: 230, top: 184, width: 667, height: 98 },
+    center: [ 563, 232 ],
+    description: '百度搜索框'
+  }
+} taskContext.element.center: 563,232
+[2026-06-05T15:17:41.676+08:00] will call "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:17:41.676+08:00] called "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:17:41.879+08:00] calling action Input
+[2026-06-05T15:17:42.154+08:00] called action Input result: undefined
+[2026-06-05T15:17:42.464+08:00] will call "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:17:42.470+08:00] called "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:17:51.036+08:00] will prepend locate param for field action.type=Tap param={"prompt":"百度一下搜索按钮","bbox":[768,18,877,54]} locatePlan={"type":"Locate","param":{"prompt":"百度一下搜索按钮","bbox":[768,18,877,54]},"thought":""} hasBbox=true
+[2026-06-05T15:17:51.045+08:00] executing action Tap {
+  locate: {
+    rect: { left: 768, top: 18, width: 110, height: 37 },
+    center: [ 822, 36 ],
+    description: '百度一下搜索按钮'
+  }
+} taskContext.element.center: 822,36
+[2026-06-05T15:17:51.045+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:51.045+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:51.252+08:00] calling action Tap
+[2026-06-05T15:17:51.273+08:00] called action Tap result: undefined
+[2026-06-05T15:17:51.582+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:17:51.952+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:38.316+08:00] will prepend locate param for field action.type=Tap param={"prompt":"Bing 主页上的搜索输入框","bbox":[179,144,960,194]} locatePlan={"type":"Locate","param":{"prompt":"Bing 主页上的搜索输入框","bbox":[179,144,960,194]},"thought":""} hasBbox=true
+[2026-06-05T15:19:38.324+08:00] executing action Tap {
+  locate: {
+    rect: { left: 179, top: 144, width: 782, height: 51 },
+    center: [ 569, 169 ],
+    description: 'Bing 主页上的搜索输入框'
+  }
+} taskContext.element.center: 569,169
+[2026-06-05T15:19:38.324+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:38.325+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:38.527+08:00] calling action Tap
+[2026-06-05T15:19:38.582+08:00] called action Tap result: undefined
+[2026-06-05T15:19:38.888+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:38.930+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:45.166+08:00] will prepend locate param for field action.type=Input param={"prompt":"Bing 主页上的搜索输入框","bbox":[179,144,960,194]} locatePlan={"type":"Locate","param":{"prompt":"Bing 主页上的搜索输入框","bbox":[179,144,960,194]},"thought":""} hasBbox=true
+[2026-06-05T15:19:45.169+08:00] executing action Input {
+  value: 'Playwright',
+  locate: {
+    rect: { left: 179, top: 144, width: 782, height: 51 },
+    center: [ 569, 169 ],
+    description: 'Bing 主页上的搜索输入框'
+  }
+} taskContext.element.center: 569,169
+[2026-06-05T15:19:45.169+08:00] will call "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:19:45.169+08:00] called "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:19:45.371+08:00] calling action Input
+[2026-06-05T15:19:45.582+08:00] called action Input result: undefined
+[2026-06-05T15:19:45.896+08:00] will call "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:19:45.903+08:00] called "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:19:51.317+08:00] will prepend locate param for field action.type=Tap param={"prompt":"搜索框右侧的搜索按钮（放大镜图标）","bbox":[1050,151,1101,180]} locatePlan={"type":"Locate","param":{"prompt":"搜索框右侧的搜索按钮（放大镜图标）","bbox":[1050,151,1101,180]},"thought":""} hasBbox=true
+[2026-06-05T15:19:51.322+08:00] executing action Tap {
+  locate: {
+    rect: { left: 1050, top: 151, width: 52, height: 30 },
+    center: [ 1075, 165 ],
+    description: '搜索框右侧的搜索按钮（放大镜图标）'
+  }
+} taskContext.element.center: 1075,165
+[2026-06-05T15:19:51.322+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:51.322+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:51.525+08:00] calling action Tap
+[2026-06-05T15:19:51.548+08:00] called action Tap result: undefined
+[2026-06-05T15:19:51.856+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:19:51.885+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:12.055+08:00] will prepend locate param for field action.type=Tap param={"prompt":"Bing 搜索框","bbox":[224,144,960,194]} locatePlan={"type":"Locate","param":{"prompt":"Bing 搜索框","bbox":[224,144,960,194]},"thought":""} hasBbox=true
+[2026-06-05T15:28:12.068+08:00] executing action Tap {
+  locate: {
+    rect: { left: 224, top: 144, width: 737, height: 51 },
+    center: [ 592, 169 ],
+    description: 'Bing 搜索框'
+  }
+} taskContext.element.center: 592,169
+[2026-06-05T15:28:12.069+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:12.069+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:12.273+08:00] calling action Tap
+[2026-06-05T15:28:12.304+08:00] called action Tap result: undefined
+[2026-06-05T15:28:12.617+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:12.660+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:17.678+08:00] will prepend locate param for field action.type=Input param={"prompt":"Bing 搜索框","bbox":[224,144,960,194]} locatePlan={"type":"Locate","param":{"prompt":"Bing 搜索框","bbox":[224,144,960,194]},"thought":""} hasBbox=true
+[2026-06-05T15:28:17.681+08:00] executing action Input {
+  value: 'Playwright',
+  locate: {
+    rect: { left: 224, top: 144, width: 737, height: 51 },
+    center: [ 592, 169 ],
+    description: 'Bing 搜索框'
+  }
+} taskContext.element.center: 592,169
+[2026-06-05T15:28:17.681+08:00] will call "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:28:17.682+08:00] called "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:28:17.893+08:00] calling action Input
+[2026-06-05T15:28:18.099+08:00] called action Input result: undefined
+[2026-06-05T15:28:18.403+08:00] will call "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:28:18.411+08:00] called "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:28:22.515+08:00] will prepend locate param for field action.type=Tap param={"prompt":"搜索按钮（放大镜图标）","bbox":[1050,151,1101,180]} locatePlan={"type":"Locate","param":{"prompt":"搜索按钮（放大镜图标）","bbox":[1050,151,1101,180]},"thought":""} hasBbox=true
+[2026-06-05T15:28:22.521+08:00] executing action Tap {
+  locate: {
+    rect: { left: 1050, top: 151, width: 52, height: 30 },
+    center: [ 1075, 165 ],
+    description: '搜索按钮（放大镜图标）'
+  }
+} taskContext.element.center: 1075,165
+[2026-06-05T15:28:22.521+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:22.521+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:22.731+08:00] calling action Tap
+[2026-06-05T15:28:22.759+08:00] called action Tap result: undefined
+[2026-06-05T15:28:23.061+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:28:23.083+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:28.335+08:00] will prepend locate param for field action.type=Tap param={"prompt":"the search input box in the center of the page","bbox":[179,144,960,194]} locatePlan={"type":"Locate","param":{"prompt":"the search input box in the center of the page","bbox":[179,144,960,194]},"thought":""} hasBbox=true
+[2026-06-05T15:31:28.340+08:00] executing action Tap {
+  locate: {
+    rect: { left: 179, top: 144, width: 782, height: 51 },
+    center: [ 569, 169 ],
+    description: 'the search input box in the center of the page'
+  }
+} taskContext.element.center: 569,169
+[2026-06-05T15:31:28.340+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:28.340+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:28.553+08:00] calling action Tap
+[2026-06-05T15:31:28.577+08:00] called action Tap result: undefined
+[2026-06-05T15:31:28.884+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:28.920+08:00] called "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:32.702+08:00] field 'locate' is not provided for action Input
+[2026-06-05T15:31:32.705+08:00] executing action Input { value: 'Playwright', mode: 'replace' } taskContext.element.center: undefined
+[2026-06-05T15:31:32.705+08:00] will call "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:31:32.705+08:00] called "beforeInvokeAction" for interface with action name Input
+[2026-06-05T15:31:32.908+08:00] calling action Input
+[2026-06-05T15:31:32.970+08:00] called action Input result: undefined
+[2026-06-05T15:31:33.283+08:00] will call "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:31:33.293+08:00] called "afterInvokeAction" for interface with action name Input
+[2026-06-05T15:31:41.631+08:00] will prepend locate param for field action.type=Tap param={"prompt":"the search button (magnifying glass icon) on the right side of the search box","bbox":[1050,151,1101,180]} locatePlan={"type":"Locate","param":{"prompt":"the search button (magnifying glass icon) on the right side of the search box","bbox":[1050,151,1101,180]},"thought":""} hasBbox=true
+[2026-06-05T15:31:41.635+08:00] executing action Tap {
+  locate: {
+    rect: { left: 1050, top: 151, width: 52, height: 30 },
+    center: [ 1075, 165 ],
+    description: 'the search button (magnifying glass icon) on the right side of the search box'
+  }
+} taskContext.element.center: 1075,165
+[2026-06-05T15:31:41.636+08:00] will call "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:41.636+08:00] called "beforeInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:41.843+08:00] calling action Tap
+[2026-06-05T15:31:41.849+08:00] called action Tap result: undefined
+[2026-06-05T15:31:42.159+08:00] will call "afterInvokeAction" for interface with action name Tap
+[2026-06-05T15:31:42.179+08:00] called "afterInvokeAction" for interface with action name Tap

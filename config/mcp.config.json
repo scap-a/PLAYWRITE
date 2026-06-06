@@ -1,0 +1,26 @@
+{
+  "server": {
+    "name": "playwright-mcp-hybrid",
+    "version": "2.0.0"
+  },
+  "browser": {
+    "type": "chromium",
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "timeout": {
+    "navigation": 30000,
+    "action": 10000
+  },
+  "model": {
+    "configPath": "./config/models.config.json",
+    "activeModel": "default"
+  },
+  "tools": {
+    "builtinPath": "./src/mcp/tools",
+    "customPaths": []
+  }
+}
