@@ -1,5 +1,6 @@
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type Page, type Request, type ConsoleMessage } from 'playwright';
 import { BaseExecutor, type ExecutionResult } from './baseExecutor.js';
+import type { WaitCondition, PageInfoQuery, PageContextOptions, ConsoleLogEntry, NetworkLogEntry } from '../mcp/types.js';
 
 /**
  * Playwright 执行器实现
@@ -9,6 +10,12 @@ export class PlaywrightExecutor extends BaseExecutor {
   private _browser: Browser | null = null;
   private _context: BrowserContext | null = null;
   private _page: Page | null = null;
+
+  /** 控制台日志缓存 */
+  private _consoleLogs: ConsoleLogEntry[] = [];
+
+  /** 网络请求日志缓存 */
+  private _networkLogs: NetworkLogEntry[] = [];
 
   /** 获取当前 Page 实例（只读） */
   get page(): Page | null {
@@ -51,6 +58,40 @@ export class PlaywrightExecutor extends BaseExecutor {
     this._page = await this._context.newPage();
     this._initialized = true;
 
+    // 注册控制台日志监听
+    this._page.on('console', (msg: ConsoleMessage) => {
+      const type = msg.type() as ConsoleLogEntry['type'];
+      if (type === 'error' || type === 'warning' || type === 'info' || type === 'log') {
+        this._consoleLogs.push({ type, text: msg.text(), timestamp: Date.now() });
+      }
+    });
+    this._page.on('pageerror', (err: Error) => {
+      this._consoleLogs.push({ type: 'error', text: err.message, timestamp: Date.now() });
+    });
+
+    // 注册网络请求监听
+    this._page.on('request', (req: Request) => {
+      this._networkLogs.push({
+        url: req.url(),
+        method: req.method(),
+        status: -1,
+        duration: 0,
+        _startTime: Date.now(),
+      } as NetworkLogEntry & { _startTime: number });
+    });
+    this._page.on('response', async (res) => {
+      const req = res.request();
+      const entry = this._networkLogs.find(
+        (e) => e.url === req.url() && e.method === req.method() && (e as NetworkLogEntry & { _startTime?: number })._startTime
+      );
+      if (entry) {
+        const startTime = (entry as NetworkLogEntry & { _startTime: number })._startTime;
+        entry.status = res.status();
+        entry.duration = Date.now() - startTime;
+        delete (entry as NetworkLogEntry & { _startTime?: number })._startTime;
+      }
+    });
+
     console.log('[PlaywrightExecutor] Browser initialized successfully');
   }
 
@@ -75,6 +116,8 @@ export class PlaywrightExecutor extends BaseExecutor {
       this._browser = null;
       this._initialized = false;
       this._currentUrl = '';
+      this._consoleLogs = [];
+      this._networkLogs = [];
     }
   }
 
@@ -119,6 +162,181 @@ export class PlaywrightExecutor extends BaseExecutor {
       const buffer = await this._page!.screenshot({ type: 'png', fullPage: false });
       const base64 = buffer.toString('base64');
       return { name: name || 'screenshot', base64, mimeType: 'image/png' };
+    });
+  }
+
+  // ─── 新增：等待/查询/交互操作 ─────────────────────
+
+  async waitFor(condition: WaitCondition): Promise<ExecutionResult> {
+    return this._execute('waitFor', async () => {
+      this._ensureInitialized();
+      const timeout = condition.timeout ?? 10000;
+
+      switch (condition.type) {
+        case 'selector': {
+          if (!condition.value) throw new Error('selector type requires a value');
+          await this._page!.waitForSelector(condition.value, { state: 'visible', timeout });
+          return { condition: condition.type, selector: condition.value, satisfied: true };
+        }
+        case 'url': {
+          if (!condition.value) throw new Error('url type requires a value');
+          await this._page!.waitForURL(condition.value, { timeout });
+          this._currentUrl = this._page!.url();
+          return { condition: condition.type, url: this._currentUrl, satisfied: true };
+        }
+        case 'networkidle': {
+          await this._page!.waitForLoadState('networkidle', { timeout });
+          return { condition: condition.type, satisfied: true };
+        }
+        case 'timeout': {
+          const ms = condition.timeout ?? 1000;
+          await this._page!.waitForTimeout(ms);
+          return { condition: condition.type, waitedMs: ms, satisfied: true };
+        }
+        default:
+          throw new Error(`Unknown wait type: ${condition.type}`);
+      }
+    });
+  }
+
+  async getPageInfo(query: PageInfoQuery): Promise<ExecutionResult> {
+    return this._execute('getPageInfo', async () => {
+      this._ensureInitialized();
+      const page = this._page!;
+
+      switch (query.type) {
+        case 'url':
+          return { type: query.type, value: page.url() };
+        case 'title':
+          return { type: query.type, value: await page.title() };
+        case 'text': {
+          if (!query.selector) throw new Error('text type requires a selector');
+          const text = await page.locator(query.selector).first().textContent({ timeout: 5000 });
+          return { type: query.type, selector: query.selector, value: text };
+        }
+        case 'attribute': {
+          if (!query.selector) throw new Error('attribute type requires a selector');
+          if (!query.attribute) throw new Error('attribute type requires an attribute name');
+          const attrValue = await page.locator(query.selector).first().getAttribute(query.attribute, { timeout: 5000 });
+          return { type: query.type, selector: query.selector, attribute: query.attribute, value: attrValue };
+        }
+        case 'visible': {
+          if (!query.selector) throw new Error('visible type requires a selector');
+          const isVisible = await page.locator(query.selector).first().isVisible().catch(() => false);
+          return { type: query.type, selector: query.selector, value: isVisible };
+        }
+        case 'count': {
+          if (!query.selector) throw new Error('count type requires a selector');
+          const count = await page.locator(query.selector).count();
+          return { type: query.type, selector: query.selector, value: count };
+        }
+        default:
+          throw new Error(`Unknown query type: ${query.type}`);
+      }
+    });
+  }
+
+  async pressKey(key: string): Promise<ExecutionResult> {
+    return this._execute('pressKey', async () => {
+      this._ensureInitialized();
+      await this._page!.keyboard.press(key);
+      return { key, pressed: true };
+    });
+  }
+
+  async scroll(direction: 'up' | 'down' | 'left' | 'right', selector?: string, amount?: number): Promise<ExecutionResult> {
+    return this._execute('scroll', async () => {
+      this._ensureInitialized();
+      const scrollAmount = amount ?? 300;
+
+      const deltas: Record<string, [number, number]> = {
+        up: [0, -scrollAmount],
+        down: [0, scrollAmount],
+        left: [-scrollAmount, 0],
+        right: [scrollAmount, 0],
+      };
+      const [deltaX, deltaY] = deltas[direction] ?? [0, 0];
+
+      if (selector) {
+        const locator = this._page!.locator(selector).first();
+        await locator.evaluate((el: HTMLElement, delta: { dx: number; dy: number }) => {
+          el.scrollBy(delta.dx, delta.dy);
+        }, { dx: deltaX, dy: deltaY });
+      } else {
+        await this._page!.mouse.wheel(deltaX, deltaY);
+      }
+
+      return { direction, selector, amount: scrollAmount, scrolled: true };
+    });
+  }
+
+  async hover(selector: string): Promise<ExecutionResult> {
+    return this._execute('hover', async () => {
+      this._ensureInitialized();
+      await this._page!.hover(selector, {
+        timeout: parseInt(process.env.ACTION_TIMEOUT || '10000', 10),
+      });
+      return { selector, hovered: true };
+    });
+  }
+
+  // ─── 新增：状态感知操作 ───────────────────────────
+
+  async getPageContext(options?: PageContextOptions): Promise<ExecutionResult> {
+    return this._execute('getPageContext', async () => {
+      this._ensureInitialized();
+      const includeText = options?.includeText ?? true;
+      const includeElements = options?.includeElements ?? true;
+      const maxLength = options?.maxLength ?? 2000;
+
+      const context = await this._page!.evaluate((opts) => {
+        const result: Record<string, unknown> = {};
+        result.url = window.location.href;
+        result.title = document.title;
+
+        if (opts.includeText) {
+          const body = document.body.cloneNode(true) as HTMLElement;
+          body.querySelectorAll('script, style, noscript').forEach(el => el.remove());
+          result.visibleText = (body.innerText || '').substring(0, opts.maxLength);
+        }
+
+        if (opts.includeElements) {
+          const elements = Array.from(
+            document.querySelectorAll('button, a, input, select, textarea, [role="button"], [onclick]')
+          ).slice(0, 50).map(el => ({
+            tag: el.tagName.toLowerCase(),
+            text: (el.textContent || '').trim().substring(0, 50),
+            type: el.getAttribute('type') || undefined,
+            placeholder: el.getAttribute('placeholder') || undefined,
+            id: el.id || undefined,
+            className: (el.className && typeof el.className === 'string')
+              ? el.className.split(' ').slice(0, 3).join(' ') : undefined,
+          }));
+          result.interactiveElements = elements;
+        }
+
+        return result;
+      }, { includeText, includeElements, maxLength });
+
+      return context;
+    });
+  }
+
+  async getConsoleLogs(type?: 'error' | 'warning' | 'all'): Promise<ExecutionResult> {
+    return this._execute('getConsoleLogs', async () => {
+      const filterType = type ?? 'all';
+      const logs = filterType === 'all'
+        ? this._consoleLogs
+        : this._consoleLogs.filter(l => l.type === filterType);
+      return { type: filterType, count: logs.length, logs };
+    });
+  }
+
+  async getNetworkLogs(): Promise<ExecutionResult> {
+    return this._execute('getNetworkLogs', async () => {
+      // 只返回已完成（有状态码）的请求
+      const completed = this._networkLogs.filter(e => e.status > 0);
+      return { count: completed.length, logs: completed };
     });
   }
 

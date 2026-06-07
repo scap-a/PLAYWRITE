@@ -11,14 +11,14 @@ import { createMidsceneTools as createMidsceneToolsFromFactory } from './tools/m
 import type { MCPTool, ToolResult, MCPConfig } from './types.js';
 
 /**
- * MCP Server 主入口（Phase 2）
+ * MCP Server 主入口
  * 使用 @modelcontextprotocol/sdk 创建 Server
  * 支持 stdio 传输，注册基础工具 + AI 工具
  *
- * Phase 2 变更：
- * - executor 类型从 PlaywrightExecutor 改为 MidsceneExecutor
- * - 合并 playwrightTools（基础操作）和 midsceneTools（AI 操作）
- * - 工具调用时动态判断：AI 工具走 Midscene 路径，基础工具走 Playwright 路径
+ * 基础工具 (14)：init_browser, close_browser, navigate, click, fill, screenshot,
+ *   wait_for, get_page_info, press_key, scroll, hover,
+ *   get_page_context, get_console_logs, get_network_logs
+ * AI 工具 (4)：ai_act, ai_query, ai_assert, ai_interact
  */
 export class MCPServer {
   private server: Server;
@@ -64,11 +64,11 @@ export class MCPServer {
    * 启动 MCP Server
    */
   async start(): Promise<void> {
-    // 注册 Playwright 基础工具（init_browser, close_browser, navigate, click, fill, screenshot）
+    // 注册 Playwright 基础工具
     const baseTools = createPlaywrightToolsFromFactory(this.executor);
     this.registerTools(baseTools);
 
-    // Phase 2: 注册 Midscene AI 工具（ai_act, ai_query, ai_assert）
+    // 注册 Midscene AI 工具
     const aiTools = createMidsceneToolsFromFactory(this.executor);
     this.registerTools(aiTools);
 

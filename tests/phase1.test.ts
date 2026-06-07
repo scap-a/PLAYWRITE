@@ -116,13 +116,22 @@ test.describe('Phase 1 Integration Tests', () => {
     const tools = createPlaywrightTools(executor);
     const toolNames = tools.map((t) => t.name);
 
+    // 基础工具 (14)
     expect(toolNames).toContain('init_browser');
     expect(toolNames).toContain('close_browser');
     expect(toolNames).toContain('navigate');
     expect(toolNames).toContain('click');
     expect(toolNames).toContain('fill');
     expect(toolNames).toContain('screenshot');
-    expect(toolNames).toHaveLength(6);
+    expect(toolNames).toContain('wait_for');
+    expect(toolNames).toContain('get_page_info');
+    expect(toolNames).toContain('press_key');
+    expect(toolNames).toContain('scroll');
+    expect(toolNames).toContain('hover');
+    expect(toolNames).toContain('get_page_context');
+    expect(toolNames).toContain('get_console_logs');
+    expect(toolNames).toContain('get_network_logs');
+    expect(toolNames).toHaveLength(14);
   });
 
   test('each tool should have required fields', async () => {
@@ -212,10 +221,10 @@ async function clickBaiduSearch(page: import('playwright').Page): Promise<void> 
 
 // ─── 精灵云系统基础 UI 测试 ─────────────────────────
 
-/** 精灵云系统配置 */
-const JL_TARGET_URL = 'http://172.16.3.151:81/user/login';
-const JL_USERNAME = 'chehao@ghostcloud.cn';
-const JL_PASSWORD = '12345678';
+/** 精灵云系统配置 — 从环境变量读取 */
+const JL_TARGET_URL = process.env.JL_TARGET_URL || 'http://172.16.3.151:81/user/login';
+const JL_USERNAME = process.env.JL_USERNAME || 'chehao@ghostcloud.cn';
+const JL_PASSWORD = process.env.JL_PASSWORD || '12345678';
 
 test.describe('Phase 1 - 精灵云系统基础 UI 测试', () => {
   let executor: PlaywrightExecutor;
@@ -413,142 +422,88 @@ test.describe('Phase 1 - 精灵云系统基础 UI 测试', () => {
 });
 
 // ─── 精灵云系统 Tab 页面验证测试 ─────────────────────
+// 注意：精灵云 Tab 页面全量验证已移至 jinglingyun.test.ts，此处不再重复
 
-/** 精灵云系统菜单路由定义 */
-const JL_MENU_ROUTES = [
-  // 销售统计
-  { group: '销售统计', tab: 'KPI统计', path: '/salesStatistics/kpiStatics' },
-  { group: '销售统计', tab: '客户分类', path: '/salesStatistics/customerClassifyTag' },
-  { group: '销售统计', tab: '销售数据看板', path: '/salesStatistics/ba' },
-  { group: '销售统计', tab: '回款', path: '/salesStatistics/paymentCollection' },
-  { group: '销售统计', tab: '待办事项总表', path: '/salesStatistics/todoList' },
-  { group: '销售统计', tab: '日报周报', path: '/salesStatistics/dailyweekly' },
-  { group: '销售统计', tab: '营销管理数据看板', path: '/salesStatistics/dataBoard' },
-  // 项目管理
-  { group: '项目管理', tab: '人员管理', path: '/projectManagement/peopleManagement' },
-  { group: '项目管理', tab: '客户单位管理', path: '/projectManagement/clientManage' },
-  { group: '项目管理', tab: '客户画布', path: '/projectManagement/customerCanvas' },
-  { group: '项目管理', tab: '拜访计划', path: '/projectManagement/visit' },
-  { group: '项目管理', tab: '线索管理', path: '/projectManagement/thread' },
-  { group: '项目管理', tab: '合同回款台账', path: '/projectManagement/contractReceivable' },
-  { group: '项目管理', tab: 'POC表单', path: '/projectManagement/poc' },
-  { group: '项目管理', tab: '营销异常监控', path: '/projectManagement/abnormalActivityList' },
-  // 项目管理
-  { group: '项目管理2', tab: '项目进展跟踪', path: '/proManage/projectProgressTracking' },
-  { group: '项目管理2', tab: '项目成本管理', path: '/proManage/manPower' },
-  { group: '项目管理2', tab: '项目进度管理', path: '/proManage/projectSchedule' },
-  { group: '项目管理2', tab: '项目节点进度', path: '/proManage/projectNodeProgress' },
-  { group: '项目管理2', tab: '项目损益对比', path: '/proManage/projectIncomeContrast' },
-  { group: '项目管理2', tab: '项目周报管理', path: '/proManage/projectWeekPaperManagement' },
-  { group: '项目管理2', tab: '项目损益表', path: '/proManage/projectIncomeStatement' },
-  // 工时管理
-  { group: '工时管理', tab: '工时权重', path: '/manhourManagement/selectWorkHoursWeightList' },
-  { group: '工时管理', tab: '工时日报', path: '/manhourManagement/workHourDailyReport' },
-  { group: '工时管理', tab: '工时查看', path: '/manhourManagement/toView' },
-  { group: '工时管理', tab: '工时审核', path: '/manhourManagement/audit' },
-  { group: '工时管理', tab: '工时统计', path: '/manhourManagement/statistical' },
-];
+// ─── 新增基础工具功能测试 ─────────────────────────────
 
-/**
- * 登录精灵云系统并返回已认证的 PlaywrightExecutor
- */
-async function loginJingLingYun(headless = true): Promise<PlaywrightExecutor> {
-  const executor = new PlaywrightExecutor();
-  await executor.init({ headless });
-  await executor.navigate(JL_TARGET_URL);
-  const page = executor.page!;
-  await page.waitForLoadState('networkidle');
-  await page.locator('#username').fill(JL_USERNAME);
-  await page.locator('#password').fill(JL_PASSWORD);
-  await page.locator('button.ant-btn-primary').click();
-  await page.waitForTimeout(5000);
-  // 验证登录成功
-  await page.waitForURL('**/personnelManage/**', { timeout: 10000 }).catch(() => {});
-  return executor;
-}
-
-test.describe('Phase 1 - 精灵云 Tab 页面验证', () => {
+test.describe('Phase 1 - 新增基础工具功能测试', () => {
   let executor: PlaywrightExecutor;
 
   test.beforeEach(async () => {
-    executor = await loginJingLingYun(true);
+    executor = new PlaywrightExecutor();
+    await executor.init({ headless: true });
+    await executor.navigate('https://www.baidu.com');
+    const page = executor.page!;
+    await page.waitForLoadState('networkidle');
   });
 
   test.afterEach(async () => {
-    if (executor?.initialized) {
+    if (executor.initialized) {
       await executor.close();
     }
   });
 
-  // 逐个 Tab 验证：导航后不报错、不跳转登录页、无 404/500
-  for (const route of JL_MENU_ROUTES) {
-    test(`[${route.group}] ${route.tab} 页面应正常加载`, async () => {
-      const page = executor.page!;
-      const BASE = 'http://172.16.3.151:81';
+  test('waitFor 应能等待页面元素出现', async () => {
+    const result = await executor.waitFor({ type: 'selector', value: '#kw', timeout: 5000 });
+    expect(result.success).toBe(true);
+  });
 
-      // 通过 SPA 路由导航
-      await page.goto(BASE + route.path, { waitUntil: 'domcontentloaded', timeout: 15000 });
-      await page.waitForTimeout(3000);
+  test('waitFor 应能等待 URL 包含指定文本', async () => {
+    const result = await executor.waitFor({ type: 'urlContains', value: 'baidu', timeout: 5000 });
+    expect(result.success).toBe(true);
+  });
 
-      const state = await page.evaluate(() => {
-        const url = window.location.href;
-        const hasErrorResult = !!document.querySelector(
-          '.ant-result-status-error, .ant-result-status-404, .ant-result-status-500, .ant-result-status-403'
-        );
-        const redirectedToLogin = url.includes('/user/login');
-        return { url, hasErrorResult, redirectedToLogin };
-      });
+  test('getPageInfo 应能获取页面标题', async () => {
+    const result = await executor.getPageInfo('title');
+    expect(result.success).toBe(true);
+    const data = result.data as { info: string };
+    expect(data.info).toContain('百度');
+  });
 
-      // 工时日报/查看/审核/统计：当前账号无权限，会重定向到登录页（已知问题，标记为警告）
-      const restrictedTabs = [
-        '/manhourManagement/workHourDailyReport',
-        '/manhourManagement/toView',
-        '/manhourManagement/audit',
-        '/manhourManagement/statistical',
-      ];
-      if (restrictedTabs.includes(route.path) && state.redirectedToLogin) {
-        // 已知权限受限：不当作测试失败，但记录警告
-        console.log(`[WARNING] ${route.tab} 需要更高权限，当前账号被重定向到登录页`);
-        return;
-      }
+  test('getPageInfo 应能获取页面 URL', async () => {
+    const result = await executor.getPageInfo('url');
+    expect(result.success).toBe(true);
+    const data = result.data as { info: string };
+    expect(data.info).toContain('baidu.com');
+  });
 
-      // 不应跳回登录页
-      expect(state.redirectedToLogin, `${route.tab} 被重定向到登录页，可能 token 过期或无权限`).toBe(false);
-      // 不应出现错误页面（404/500/403）
-      expect(state.hasErrorResult, `${route.tab} 出现错误页面（404/500/403）`).toBe(false);
-    });
-  }
-
-  // 汇总测试：通过 URL 导航逐个验证所有 Tab（避免 DOM 交互不稳定）
-  test('所有 Tab 页面导航汇总验证', async () => {
-    test.setTimeout(180000); // 27 个路由需要更长时间
-
+  test('pressKey 应能模拟键盘按键', async () => {
     const page = executor.page!;
-    const BASE = 'http://172.16.3.151:81';
-    const results: { tab: string; status: string }[] = [];
+    await page.locator('#kw').first().click({ timeout: 3000 }).catch(() => {});
+    const result = await executor.pressKey('Enter');
+    expect(result.success).toBe(true);
+  });
 
-    for (const route of JL_MENU_ROUTES) {
-      await page.goto(BASE + route.path, { waitUntil: 'domcontentloaded', timeout: 15000 }).catch(() => {});
-      await page.waitForTimeout(1500);
+  test('scroll 应能滚动页面', async () => {
+    const result = await executor.scroll({ direction: 'down', amount: 500 });
+    expect(result.success).toBe(true);
+  });
 
-      const state = await page.evaluate(() => {
-        const url = window.location.href;
-        const hasError = !!document.querySelector('.ant-result-status-error, .ant-result-status-404, .ant-result-status-500');
-        const redirected = url.includes('/user/login');
-        return { hasError, redirected };
-      });
+  test('hover 应能悬停在元素上', async () => {
+    const result = await executor.hover('#kw');
+    expect(result.success).toBe(true);
+  });
 
-      const status = state.redirected ? 'REDIRECT'
-        : state.hasError ? 'ERROR'
-        : 'OK';
-      results.push({ tab: route.tab, status });
-    }
+  test('getPageContext 应能获取页面上下文信息', async () => {
+    const result = await executor.getPageContext();
+    expect(result.success).toBe(true);
+    const data = result.data as { url: string; title: string; visibleText: string; interactiveElements: unknown[] };
+    expect(data.url).toContain('baidu.com');
+    expect(data.title).toBeTruthy();
+    expect(Array.isArray(data.interactiveElements)).toBe(true);
+  });
 
-    const okCount = results.filter(r => r.status === 'OK').length;
-    const errorCount = results.filter(r => r.status === 'ERROR').length;
-    console.log(`汇总: ${okCount} 正常 / ${results.length - okCount} 需关注 / ${errorCount} 报错`);
+  test('getConsoleLogs 应能获取控制台日志', async () => {
+    const result = await executor.getConsoleLogs();
+    expect(result.success).toBe(true);
+    const data = result.data as { logs: unknown[] };
+    expect(Array.isArray(data.logs)).toBe(true);
+  });
 
-    // 不应有 404/500 错误页面
-    expect(errorCount, `有 ${errorCount} 个 Tab 出现错误页面`).toBe(0);
+  test('getNetworkLogs 应能获取网络请求日志', async () => {
+    const result = await executor.getNetworkLogs();
+    expect(result.success).toBe(true);
+    const data = result.data as { requests: unknown[] };
+    expect(Array.isArray(data.requests)).toBe(true);
   });
 });

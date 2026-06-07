@@ -44,6 +44,9 @@ test.describe('Phase 1+2 Hybrid Integration Tests', () => {
 
     const screenshotResult = await executor.screenshot('hybrid-base-only');
     expect(screenshotResult.success).toBe(true);
+
+    // init() 会同时初始化 AI，所以 aiInitialized 应为 true
+    expect(executor.aiInitialized).toBe(true);
   });
 
   test('hybrid: initWithAI allows both base and AI operations', async () => {
@@ -60,13 +63,13 @@ test.describe('Phase 1+2 Hybrid Integration Tests', () => {
 
   // ─── 工具合并验证 ─────────────────────────────────
 
-  test('hybrid: all 9 tools registered together', async () => {
+  test('hybrid: all 18 tools registered together', async () => {
     const baseTools = createPlaywrightTools(executor);
     const aiTools = createMidsceneTools(executor);
     const allTools: MCPTool[] = [...baseTools, ...aiTools];
 
-    // 确认总数
-    expect(allTools).toHaveLength(9);
+    // 确认总数 (14 基础 + 4 AI = 18)
+    expect(allTools).toHaveLength(18);
 
     // 确认基础工具能被独立使用
     const initTool = allTools.find((t) => t.name === 'init_browser');
@@ -155,5 +158,70 @@ test.describe('Phase 1+2 Hybrid Integration Tests', () => {
     expect(navResult).toHaveProperty('success');
     expect(navResult).toHaveProperty('data');
     expect(typeof navResult.success).toBe('boolean');
+  });
+
+  // ─── 新增混合流程测试 ─────────────────────────────────
+
+  test('hybrid: new base tools (wait_for, get_page_info) work with MidsceneExecutor', async () => {
+    await executor.init({ headless: true });
+    await executor.navigate('https://www.baidu.com');
+    const page = executor.page!;
+    await page.waitForLoadState('networkidle');
+
+    // wait_for
+    const waitResult = await executor.waitFor({ type: 'selector', value: '#kw', timeout: 5000 });
+    expect(waitResult.success).toBe(true);
+
+    // get_page_info
+    const infoResult = await executor.getPageInfo('title');
+    expect(infoResult.success).toBe(true);
+    const infoData = infoResult.data as { info: string };
+    expect(infoData.info).toContain('百度');
+
+    // get_page_context
+    const ctxResult = await executor.getPageContext();
+    expect(ctxResult.success).toBe(true);
+    const ctxData = ctxResult.data as { url: string; title: string; interactiveElements: unknown[] };
+    expect(ctxData.url).toContain('baidu.com');
+    expect(Array.isArray(ctxData.interactiveElements)).toBe(true);
+  });
+
+  test('hybrid: base tool → AI tool → base tool flow', async ({}, testInfo) => {
+    test.skip(!hasApiKey, 'MIDSCENE_MODEL_API_KEY not configured');
+
+    await executor.initWithAI(page);
+    await page.goto('https://www.baidu.com');
+    await page.waitForLoadState('networkidle');
+
+    // Step 1: 基础工具 — 获取页面信息
+    const infoResult = await executor.getPageInfo('title');
+    expect(infoResult.success).toBe(true);
+
+    // Step 2: AI 工具 — 断言页面状态
+    const assertResult = await executor.aiAssert('页面上有搜索框');
+    expect(assertResult.success).toBe(true);
+
+    // Step 3: 基础工具 — 截图
+    const screenshotResult = await executor.screenshot('hybrid-3step');
+    expect(screenshotResult.success).toBe(true);
+  });
+
+  test('hybrid: ai_interact + get_page_context combined flow', async ({}, testInfo) => {
+    test.skip(!hasApiKey, 'MIDSCENE_MODEL_API_KEY not configured');
+    test.setTimeout(120000);
+
+    await executor.initWithAI(page);
+    await page.goto('https://www.bing.com');
+    await page.waitForLoadState('networkidle');
+
+    // Step 1: AI 多步编排
+    const interactResult = await executor.aiInteract('在搜索框中输入 "MCP protocol" 并搜索', 5);
+    expect(interactResult.success).toBe(true);
+
+    // Step 2: 基础工具 — 获取页面上下文验证结果
+    const ctxResult = await executor.getPageContext();
+    expect(ctxResult.success).toBe(true);
+    const ctxData = ctxResult.data as { url: string; title: string };
+    expect(ctxData.url).toContain('bing');
   });
 });

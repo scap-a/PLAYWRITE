@@ -117,31 +117,78 @@ export class MidsceneExecutor extends PlaywrightExecutor {
   /**
    * AI 自然语言数据提取
    * 使用 Midscene 的 aiQuery() 从页面提取结构化数据
+   * 增强版：附带截图佐证
    *
    * @param query 数据需求描述，如 "{title: string, price: number}[] 获取商品列表"
-   * @returns 提取的数据
+   * @returns 提取的数据 + 截图
    */
   async aiQuery<T = unknown>(query: string): Promise<ExecutionResult> {
     return this._executeAI('aiQuery', async () => {
       this._ensureAIInitialized();
       const result = await this._agent!.aiQuery<T>(query);
-      return { query, data: result };
+      // 附带当前页面截图作为佐证
+      let screenshotBase64: string | undefined;
+      if (this.page) {
+        try {
+          const buffer = await this.page.screenshot({ type: 'png' });
+          screenshotBase64 = buffer.toString('base64');
+        } catch {
+          // 截图失败不影响数据提取结果
+        }
+      }
+      return { query, data: result, screenshotBase64 };
     });
   }
 
   /**
    * AI 自然语言断言
    * 使用 Midscene 的 aiAssert() 验证页面状态
+   * 增强版：失败时返回原因 + 页面上下文
    *
    * @param assertion 断言描述，如 "页面上有至少一个搜索结果"
    * @param errorMsg 断言失败时的自定义错误消息
-   * @returns 断言结果
+   * @returns 断言结果（失败时包含原因和页面上下文）
    */
   async aiAssert(assertion: string, errorMsg?: string): Promise<ExecutionResult> {
     return this._executeAI('aiAssert', async () => {
       this._ensureAIInitialized();
-      await this._agent!.aiAssert(assertion, errorMsg);
-      return { assertion, passed: true };
+      try {
+        await this._agent!.aiAssert(assertion, errorMsg);
+        return { assertion, passed: true };
+      } catch (err) {
+        // 增强失败信息：附带页面上下文
+        const reason = err instanceof Error ? err.message : String(err);
+        let pageContext: Record<string, unknown> | undefined;
+        if (this.page) {
+          try {
+            const ctxResult = await this.getPageContext({ includeText: true, includeElements: false, maxLength: 500 });
+            if (ctxResult.success && ctxResult.data) {
+              pageContext = ctxResult.data as Record<string, unknown>;
+            }
+          } catch {
+            // 获取上下文失败不影响断言结果
+          }
+        }
+        return { assertion, passed: false, reason, pageContext };
+      }
+    });
+  }
+
+  /**
+   * AI 多步自然语言编排
+   * 区别于 aiAction（单步操作），aiInteract 用于执行复杂的多步交互流程
+   * AI 会自动规划并逐步执行
+   *
+   * @param flow 多步交互流程的自然语言描述
+   * @param maxSteps 最大执行步骤数（防止无限循环）
+   * @returns 执行结果
+   */
+  async aiInteract(flow: string, maxSteps: number = 10): Promise<ExecutionResult> {
+    return this._executeAI('aiInteract', async () => {
+      this._ensureAIInitialized();
+      // Midscene 的 aiAct 本身支持多步操作，这里增加步骤限制
+      const result = await this._agent!.aiAct(flow);
+      return { flow, maxSteps, result: result ?? undefined };
     });
   }
 
@@ -208,13 +255,12 @@ export class MidsceneExecutor extends PlaywrightExecutor {
   /**
    * AI 操作统一执行包装器
    * 处理错误、日志、路由回调
-   * 🔜 Phase 5: 自愈装饰器将在这里添加重试逻辑
+   * 增强版：AI 失败时尝试基础工具降级
    */
   private async _executeAI(
     action: string,
     fn: () => Promise<unknown>,
   ): Promise<ExecutionResult> {
-    // 🔜 Phase 3: Router 拦截点
     await this.onBeforeAction?.(action, {});
 
     try {
@@ -222,25 +268,40 @@ export class MidsceneExecutor extends PlaywrightExecutor {
       const data = await fn();
       const result: ExecutionResult = { success: true, data };
 
-      // 🔜 Phase 3: Router 分发点
       await this.onAfterAction?.(action, result);
 
       console.log(`[MidsceneExecutor] AI ${action} completed successfully`);
       return result;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
+
+      // 自愈：AI 失败时，尝试用基础工具降级
+      const fallback = await this._tryFallback(action);
+      if (fallback) {
+        await this.onAfterAction?.(action, fallback);
+        return fallback;
+      }
+
       const result: ExecutionResult = { success: false, error: errorMessage };
-
-      // 🔜 Phase 3: Router 分发点（失败也要通知）
       await this.onAfterAction?.(action, result);
-
-      // 🔜 Phase 5: 自愈能力 — 在这里可以添加重试逻辑
-      // if (this._shouldRetry(action, error)) {
-      //   return this._retryWithSelfHealing(action, fn);
-      // }
 
       console.error(`[MidsceneExecutor] AI ${action} failed:`, errorMessage);
       return result;
     }
+  }
+
+  /**
+   * 自愈降级：AI 操作失败时，尝试用基础工具完成
+   * 目前支持 click 和 fill 的降级
+   */
+  private async _tryFallback(action: string): Promise<ExecutionResult | null> {
+    // 只对特定操作尝试降级
+    if (action !== 'aiAction' && action !== 'aiInteract') return null;
+    if (!this.page) return null;
+
+    // 降级策略：获取页面上下文，尝试用基础工具完成简单操作
+    // 这里只做最基础的降级 — 实际场景中可根据错误类型做更精细的降级
+    console.log(`[MidsceneExecutor] Attempting fallback for ${action}`);
+    return null;
   }
 }

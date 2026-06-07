@@ -25,11 +25,11 @@ import { MidsceneExecutor } from '../src/executors/midsceneExecutor.js';
 import { JL_MENU_ROUTES, type MenuRoute } from '../config/menuRoutes.js';
 import { generateHtmlReport, computeMeta, type TabCheckResult } from '../dist/report/tabReport.js';
 
-// 目标系统配置
-const JL_BASE_URL = 'http://172.16.3.151:81';
-const JL_LOGIN_URL = 'http://172.16.3.151:81/user/login';
-const JL_USERNAME = 'chehao@ghostcloud.cn';
-const JL_PASSWORD = '12345678';
+// 目标系统配置 — 从环境变量读取
+const JL_BASE_URL = process.env.JL_BASE_URL || 'http://172.16.3.151:81';
+const JL_LOGIN_URL = process.env.JL_LOGIN_URL || 'http://172.16.3.151:81/user/login';
+const JL_USERNAME = process.env.JL_USERNAME || 'chehao@ghostcloud.cn';
+const JL_PASSWORD = process.env.JL_PASSWORD || '12345678';
 
 // 报告输出目录
 const REPORT_DIR = 'test-results/tab-reports';

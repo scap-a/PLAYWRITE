@@ -78,27 +78,36 @@ test.describe('Phase 2 Integration Tests', () => {
 
   // ─── MCP 工具注册完整性测试 ───────────────────────────
 
-  test('should register both base + AI tools (9 total)', async () => {
+  test('should register both base + AI tools (18 total)', async () => {
     const baseTools = createPlaywrightTools(executor);
     const aiTools = createMidsceneTools(executor);
     const allTools = [...baseTools, ...aiTools];
 
     const toolNames = allTools.map((t) => t.name);
 
-    // Phase 1 基础工具 (6)
+    // 基础工具 (14)
     expect(toolNames).toContain('init_browser');
     expect(toolNames).toContain('close_browser');
     expect(toolNames).toContain('navigate');
     expect(toolNames).toContain('click');
     expect(toolNames).toContain('fill');
     expect(toolNames).toContain('screenshot');
+    expect(toolNames).toContain('wait_for');
+    expect(toolNames).toContain('get_page_info');
+    expect(toolNames).toContain('press_key');
+    expect(toolNames).toContain('scroll');
+    expect(toolNames).toContain('hover');
+    expect(toolNames).toContain('get_page_context');
+    expect(toolNames).toContain('get_console_logs');
+    expect(toolNames).toContain('get_network_logs');
 
-    // Phase 2 AI 工具 (3)
+    // AI 工具 (4)
     expect(toolNames).toContain('ai_act');
     expect(toolNames).toContain('ai_query');
     expect(toolNames).toContain('ai_assert');
+    expect(toolNames).toContain('ai_interact');
 
-    expect(allTools).toHaveLength(9);
+    expect(allTools).toHaveLength(18);
   });
 
   test('each AI tool should have required fields', async () => {
@@ -172,5 +181,67 @@ test.describe('Phase 2 Integration Tests', () => {
       const data = result.data as { assertion: string; passed: boolean };
       expect(data.passed).toBe(true);
     }
+  });
+
+  // ─── AI 增强测试 ──────────────────────────────────────
+
+  test('ai_query should return screenshotBase64 for verification', async ({}, testInfo) => {
+    test.skip(!hasApiKey, 'MIDSCENE_MODEL_API_KEY not configured, skipping AI test');
+
+    await executor.init({ headless: true });
+    await executor.navigate('https://www.baidu.com');
+
+    const result = await executor.aiQuery('string, 获取页面标题');
+    expect(result.success).toBe(true);
+    const data = result.data as { query: string; data: unknown; screenshotBase64?: string };
+    // 截图佐证应存在
+    expect(data.screenshotBase64).toBeTruthy();
+  });
+
+  test('ai_assert should return reason and pageContext on failure', async ({}, testInfo) => {
+    test.skip(!hasApiKey, 'MIDSCENE_MODEL_API_KEY not configured, skipping AI test');
+
+    await executor.init({ headless: true });
+    await executor.navigate('https://www.baidu.com');
+
+    // 断言一个明显不成立的条件
+    const result = await executor.aiAssert('页面上有一个红色的飞碟');
+    expect(result.success).toBe(true);
+    const data = result.data as { assertion: string; passed: boolean; reason?: string; pageContext?: Record<string, unknown> };
+    expect(data.passed).toBe(false);
+    // 失败时应返回原因
+    expect(data.reason).toBeTruthy();
+    // 失败时应返回页面上下文
+    expect(data.pageContext).toBeDefined();
+  });
+
+  test('ai_interact should execute multi-step flow', async ({}, testInfo) => {
+    test.skip(!hasApiKey, 'MIDSCENE_MODEL_API_KEY not configured, skipping AI test');
+    test.setTimeout(120000);
+
+    await executor.init({ headless: true });
+    await executor.navigate('https://www.bing.com');
+
+    const result = await executor.aiInteract('在搜索框中输入 "Playwright testing" 并点击搜索', 5);
+    expect(result.success).toBe(true);
+    const data = result.data as { flow: string; maxSteps: number; result?: string };
+    expect(data.flow).toBeTruthy();
+  });
+
+  // ─── AI 失败场景测试 ──────────────────────────────────
+
+  test('AI methods should fail gracefully when AI not initialized', async () => {
+    // 不调用 init 或 initWithAI，AI 未初始化
+    const actResult = await executor.aiAction('点击按钮');
+    expect(actResult.success).toBe(false);
+
+    const queryResult = await executor.aiQuery('获取标题');
+    expect(queryResult.success).toBe(false);
+
+    const assertResult = await executor.aiAssert('页面有内容');
+    expect(assertResult.success).toBe(false);
+
+    const interactResult = await executor.aiInteract('搜索 Playwright');
+    expect(interactResult.success).toBe(false);
   });
 });

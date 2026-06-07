@@ -1,6 +1,8 @@
+import type { WaitCondition, PageInfoQuery, PageContextOptions } from '../mcp/types.js';
+
 /**
  * 执行器抽象基类
- * 定义所有执行器必须实现的接口，并预留 Phase 3-5 扩展点
+ * 定义所有执行器必须实现的接口，并预留扩展点
  */
 export abstract class BaseExecutor {
   /** 浏览器实例是否已初始化 */
@@ -58,6 +60,55 @@ export abstract class BaseExecutor {
    * @param name 截图名称（可选）
    */
   abstract screenshot(name?: string): Promise<ExecutionResult>;
+
+  /**
+   * 等待条件满足
+   * @param condition 等待条件（元素出现/URL 变化/网络空闲/固定延时）
+   */
+  abstract waitFor(condition: WaitCondition): Promise<ExecutionResult>;
+
+  /**
+   * 获取页面信息
+   * @param query 查询参数（URL/标题/元素文本/属性/可见性/数量）
+   */
+  abstract getPageInfo(query: PageInfoQuery): Promise<ExecutionResult>;
+
+  /**
+   * 键盘按键操作
+   * @param key 按键名称（Enter/Tab/Escape/ArrowDown 等，支持组合键如 Control+a）
+   */
+  abstract pressKey(key: string): Promise<ExecutionResult>;
+
+  /**
+   * 页面滚动
+   * @param direction 滚动方向
+   * @param selector 在指定元素内滚动（可选，默认整页滚动）
+   * @param amount 滚动量（像素，默认 300）
+   */
+  abstract scroll(direction: 'up' | 'down' | 'left' | 'right', selector?: string, amount?: number): Promise<ExecutionResult>;
+
+  /**
+   * 鼠标悬停
+   * @param selector 要悬停的元素选择器
+   */
+  abstract hover(selector: string): Promise<ExecutionResult>;
+
+  /**
+   * 获取页面上下文（URL、标题、可见文本、可交互元素）
+   * @param options 选项
+   */
+  abstract getPageContext(options?: PageContextOptions): Promise<ExecutionResult>;
+
+  /**
+   * 获取浏览器控制台日志
+   * @param type 日志类型过滤
+   */
+  abstract getConsoleLogs(type?: 'error' | 'warning' | 'all'): Promise<ExecutionResult>;
+
+  /**
+   * 获取网络请求日志
+   */
+  abstract getNetworkLogs(): Promise<ExecutionResult>;
 
   // ─── 🔜 Phase 3: 缓存与快照 ─────────────────────
 
